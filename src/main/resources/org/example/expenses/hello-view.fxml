@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="497.0" prefWidth="931.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.expenses.HelloController">
+    <children>
+        <AnchorPane prefHeight="76.0" prefWidth="931.0" style="-fx-background-color: #1D2951;">
+            <children>
+                <Text fill="WHITE" layoutX="41.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses Tracker">
+                    <font><Font name="System Bold" size="30.0" /></font>
+                </Text>
+                <Text fill="WHITE" layoutX="742.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Remaining :"><font><Font size="18.0" /></font></Text>
+                <Text fill="WHITE" layoutX="562.0" layoutY="45.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses :"><font><Font size="18.0" /></font></Text>
+                <Label fx:id="totalLabel" layoutX="841.0" layoutY="24.0" prefHeight="27.0" prefWidth="81.0" text="0.00" textFill="WHITE"><font><Font size="18.0" /></font></Label>
+                <Label fx:id="ExpensesLabel" layoutX="648.0" layoutY="25.0" prefHeight="27.0" prefWidth="78.0" text="0.00" textFill="WHITE"><font><Font size="18.0" /></font></Label>
+            <Text fill="WHITE" layoutX="411.0" layoutY="44.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total :">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Text>
+            <Label fx:id="staticTotal" layoutX="464.0" layoutY="24.0" prefHeight="27.0" prefWidth="78.0" text="0.00" textFill="WHITE">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            </children>
+        </AnchorPane>
+        <Text layoutX="22.0" layoutY="149.0" text="Description            :"><font><Font size="16.0" /></font></Text>
+        <TextField fx:id="txnName" layoutX="165.0" layoutY="126.0" onAction="#inputName" prefHeight="35.0" prefWidth="175.0" />
+        <Text layoutX="23.0" layoutY="195.0" text="Amount                 :"><font><Font size="16.0" /></font></Text>
+        <TextField fx:id="txnAmount" layoutX="165.0" layoutY="173.0" onAction="#inputAmount" prefHeight="35.0" prefWidth="175.0" />
+        <Text layoutX="22.0" layoutY="243.0" text="Category                :"><font><Font size="16.0" /></font></Text>
+        <ComboBox fx:id="categoryCombo" layoutX="165.0" layoutY="227.0" onAction="#showCategory" prefHeight="35.0" prefWidth="175.0" promptText="Category" />
+        <Text layoutX="23.0" layoutY="291.0" text="Date                       :"><font><Font size="16.0" /></font></Text>
+        <DatePicker fx:id="txnDate" layoutX="165.0" layoutY="268.0" prefHeight="35.0" prefWidth="175.0" />
+
+        <TableView fx:id="expensesTable" layoutX="383.0" layoutY="124.0" prefHeight="358.0" prefWidth="526.0">
+            <columns>
+                <TableColumn fx:id="colDate" prefWidth="87.20001220703125" text="Date" />
+                <TableColumn fx:id="colName" prefWidth="218.39999389648438" text="Description" />
+                <TableColumn fx:id="colCategory" prefWidth="120.0" text="Category" />
+                <TableColumn fx:id="colAmount" prefWidth="98.4000244140625" text="Amount" />
+            </columns>
+        </TableView>
+        <Button fx:id="addTxn" layoutX="24.0" layoutY="325.0" onAction="#addTransaction" prefHeight="38.0" prefWidth="314.0" style="-fx-background-color: #1176ad;" text="Add Transaction" textFill="WHITE"><font><Font name="System Bold" size="16.0" /></font></Button>
+        <Button fx:id="deleteTxn" layoutX="24.0" layoutY="372.0" onAction="#deleteTransaction" prefHeight="38.0" prefWidth="161.0" style="-fx-background-color: #d14242;" text="Delete Transaction" textFill="WHITE"><font><Font name="System Bold" size="16.0" /></font></Button>
+        <TextField fx:id="enterTotal" layoutX="71.0" layoutY="438.0" onAction="#inputTotal" prefHeight="38.0" prefWidth="159.0" />
+        <Button fx:id="updateTotal" layoutX="237.0" layoutY="437.0" onAction="#updateTotalBalance" prefHeight="38.0" prefWidth="102.0" style="-fx-background-color: #1176ad;" text="Update" textFill="WHITE"><font><Font name="System Bold" size="16.0" /></font></Button>
+      <Text layoutX="24.0" layoutY="462.0" text="Total :">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Text>
+      <Text layoutX="98.0" layoutY="105.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Transaction Details">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
+      <Text layoutX="578.0" layoutY="105.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expenses Table">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
+      <Line endX="100.00003051757812" endY="-13.399993896484375" layoutX="261.0" layoutY="99.0" opacity="0.3" startX="100.00003051757812" startY="383.4000244140625" />
+      <Line endX="100.0" layoutX="260.0" layoutY="424.0" opacity="0.3" startX="-249.60000610351562" />
+      <Button fx:id="deleteAlltxns" layoutX="194.0" layoutY="372.0" onAction="#deleteAll" prefHeight="38.0" prefWidth="144.0" style="-fx-background-color: #d14242;" text="Delete All" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Button>
+    </children>
+</AnchorPane>
